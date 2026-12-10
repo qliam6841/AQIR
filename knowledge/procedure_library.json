@@ -1,0 +1,67 @@
+{
+  "status": "RESEARCHER_APPROVED_FROZEN",
+  "version": "AQIR-U1-Public-20261124.1",
+  "scope": "Four B03-approved modes; no new membership or automatic selection claim",
+  "procedures": {
+    "BREAKDOWN": {
+      "model_visible_core": {
+        "name": "BREAKDOWN",
+        "definition": "Characterize a measure across the members of a meaningful business grouping.",
+        "invariants": [
+          "Assign each eligible contribution to its supported group membership and interpret each measure at the requested group grain.",
+          "When a group is derived from an entity-level quantity, establish that quantity per entity before characterizing the resulting groups."
+        ]
+      },
+      "author_only": {
+        "purpose": "Show how a population, amount or other requested quantity is distributed or characterized over meaningful business groups. A group may be an existing category, a supported level in a hierarchy or a derived class.",
+        "roles_and_bindings": "Identify the contributing observation or entity, the business grouping and each requested characterization. Bind the membership rule when groups are derived. For a share, bind the applicable whole. For a hierarchy, identify the requested level. Preserve relevant zero-contribution entities and overlapping memberships when required by the task.",
+        "limits": "Group labels alone do not establish a structural analysis. Totals reconcile across groups only when the metric and group coverage support that conclusion. The Procedure does not prescribe bins, weighting, exhaustive coverage, display columns or a grouping implementation."
+      }
+    },
+    "COMPARE": {
+      "model_visible_core": {
+        "name": "COMPARE",
+        "definition": "Establish a requested comparative relation between measures for specified alternatives or reference populations.",
+        "invariants": [
+          "Evaluate comparable quantities for the intended roles at compatible grains and match observations at the required correspondence.",
+          "For a directed relation, preserve the orientation and the population that supplies its reference or denominator."
+        ]
+      },
+      "author_only": {
+        "purpose": "Relate comparable alternatives, populations, states or periods by a requested pair of values, difference, ratio, relative change, selection criterion or other explicit relation.",
+        "roles_and_bindings": "Identify the comparison targets, their comparable measure, and the requested relation. Specify which side supplies a directed baseline, the shared unit or period for matched comparisons, and the whole when a part is judged relative to it. The two populations can overlap when the task defines them that way. Preserve the roles of eligibility conditions on each side.",
+        "limits": "Side-by-side presentation does not by itself require a difference. Do not assume all pairs, symmetry, a common global denominator, a missing-match convention or a zero-denominator policy. An ordinary filter on a constant does not establish a comparative focus."
+      }
+    },
+    "RANK": {
+      "model_visible_core": {
+        "name": "RANK",
+        "definition": "Use a comparable criterion to determine relative position or selected members within an eligible candidate population.",
+        "invariants": [
+          "Establish the criterion at candidate grain within each applicable partition before applying the requested selection.",
+          "When selecting both ends of one ordering, keep the candidate population and criterion common and preserve any requested pairing."
+        ]
+      },
+      "author_only": {
+        "purpose": "Identify relative positions, an ordered population, the selected members at one or both ends, or an extremal winner under the requested business criterion.",
+        "roles_and_bindings": "Identify the eligible candidate unit, comparable criterion, direction and form of selection. Bind the number of positions, partition and tie treatment only as required. When secondary criteria are stated, preserve their precedence and direction. If both ends of one ordering are selected, bind each selection separately and bind a cross-end correspondence only when requested.",
+        "limits": "An existing rank attribute, a display sort or a cap alone does not establish analytical ranking. Keeping ties, breaking ties by a stated criterion and sorting an already chosen result are distinct. Do not invent an alternate criterion, a tie breaker, or a second population to complete a selection."
+      }
+    },
+    "TREND": {
+      "model_visible_core": {
+        "name": "TREND",
+        "definition": "Observe how a measure varies across meaningful ordered temporal positions.",
+        "invariants": [
+          "Associate each observation with its intended temporal position and grain while preserving the identity of any parallel series.",
+          "When change is requested, align the current observation with the specified temporal reference within the appropriate series."
+        ]
+      },
+      "author_only": {
+        "purpose": "Show a measure's progression or recurring profile over ordered business time, including calendar periods, ordered intra-day positions or event-relative stages.",
+        "roles_and_bindings": "Identify the observation time, period mapping, semantic order and metric. Bind series identity, event anchor or reference period when needed. Periods may differ in duration. A change relation, rate normalization or special time mapping requires support from the task or a public business definition.",
+        "limits": "Time eligibility and final display order alone do not imply a temporal analysis. A request whose focus is one directed relation between fixed periods is governed by its frozen COMPARE assignment where applicable. Do not infer missing-period completion, interpolation, a growth metric or forecasting."
+      }
+    }
+  }
+}

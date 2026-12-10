@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Local research-artifact candidate; publication and license approval are pending."
+type: dataset
+title: "AQIR: Research Artifacts for Beyond Correct Plans: An Empirical Study of Explicit Analytical Knowledge in Text-to-SQL"
+authors:
+  - family-names: Qiao
+    given-names: Liang
+    orcid: "https://orcid.org/0009-0000-7557-1877"
+version: "AQIR-U4-20261126.1"
+abstract: "Knowledge definitions, protocols and frozen experimental outcome summaries. The version identifies the research analysis, not a published repository release."

@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APPROVED AQIR four-field self-contained instance",
+  "description": "APPROVED; validate selection k relationships and approved mode in semantic checks. No per-case procedure prose.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "procedure": {
+          "const": {
+            "name": "BREAKDOWN",
+            "definition": "Characterize a measure across the members of a meaningful business grouping.",
+            "invariants": [
+              "Assign each eligible contribution to its supported group membership and interpret each measure at the requested group grain.",
+              "When a group is derived from an entity-level quantity, establish that quantity per entity before characterizing the resulting groups."
+            ]
+          }
+        },
+        "analysis_axis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "procedure",
+        "analysis_axis",
+        "measure",
+        "operator_parameters"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "procedure": {
+          "const": {
+            "name": "COMPARE",
+            "definition": "Establish a requested comparative relation between measures for specified alternatives or reference populations.",
+            "invariants": [
+              "Evaluate comparable quantities for the intended roles at compatible grains and match observations at the required correspondence.",
+              "For a directed relation, preserve the orientation and the population that supplies its reference or denominator."
+            ]
+          }
+        },
+        "analysis_axis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "relation": {
+              "enum": [
+                "paired_values",
+                "difference",
+                "ratio",
+                "relative_change",
+                "other_explicit_relation"
+              ]
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "correspondence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "relation",
+            "reference",
+            "correspondence"
+          ]
+        }
+      },
+      "required": [
+        "procedure",
+        "analysis_axis",
+        "measure",
+        "operator_parameters"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "procedure": {
+          "const": {
+            "name": "RANK",
+            "definition": "Use a comparable criterion to determine relative position or selected members within an eligible candidate population.",
+            "invariants": [
+              "Establish the criterion at candidate grain within each applicable partition before applying the requested selection.",
+              "When selecting both ends of one ordering, keep the candidate population and criterion common and preserve any requested pairing."
+            ]
+          }
+        },
+        "analysis_axis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_parameters": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "direction": {
+                  "enum": [
+                    "ascending",
+                    "descending"
+                  ]
+                },
+                "selection": {
+                  "enum": [
+                    "all",
+                    "first_k",
+                    "first_one",
+                    "rank_less_than"
+                  ]
+                },
+                "k": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "partition": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tie_policy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "direction",
+                "selection",
+                "k",
+                "partition",
+                "tie_policy"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "selection": {
+                        "enum": [
+                          "first_k",
+                          "rank_less_than"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "k": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "k": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "selections": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "direction": {
+                        "enum": [
+                          "ascending",
+                          "descending"
+                        ]
+                      },
+                      "selection": {
+                        "enum": [
+                          "all",
+                          "first_k",
+                          "first_one",
+                          "rank_less_than"
+                        ]
+                      },
+                      "k": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "direction",
+                      "selection",
+                      "k"
+                    ],
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "selection": {
+                              "enum": [
+                                "first_k",
+                                "rank_less_than"
+                              ]
+                            }
+                          }
+                        },
+                        "then": {
+                          "properties": {
+                            "k": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          }
+                        },
+                        "else": {
+                          "properties": {
+                            "k": {
+                              "type": "null"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "partition": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tie_policy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pairing": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "selections",
+                "partition",
+                "tie_policy",
+                "pairing"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "procedure",
+        "analysis_axis",
+        "measure",
+        "operator_parameters"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "procedure": {
+          "const": {
+            "name": "TREND",
+            "definition": "Observe how a measure varies across meaningful ordered temporal positions.",
+            "invariants": [
+              "Associate each observation with its intended temporal position and grain while preserving the identity of any parallel series.",
+              "When change is requested, align the current observation with the specified temporal reference within the appropriate series."
+            ]
+          }
+        },
+        "analysis_axis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "series": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "change_relation": {
+              "enum": [
+                null,
+                "difference",
+                "ratio",
+                "relative_change",
+                "other_explicit_relation"
+              ]
+            },
+            "reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "series",
+            "change_relation",
+            "reference"
+          ]
+        }
+      },
+      "required": [
+        "procedure",
+        "analysis_axis",
+        "measure",
+        "operator_parameters"
+      ]
+    }
+  ]
+}
